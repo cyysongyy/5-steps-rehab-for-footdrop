@@ -810,7 +810,7 @@ const COMBO_META={
 };
 // 各模組預估所需分鐘數（對應首頁模組卡片上的時間標示），用於套餐總計時間估算
 const COMBO_EST_MIN={
-  lite:9, cool:5, warm:4, rehab:5, lumbar:5, bedlumbar:5, chest:10, band:10,
+  lite:10, cool:5, warm:4, rehab:5, lumbar:5, bedlumbar:5, chest:10, band:10,
   glute:5, footlift:1, gait:2, prop:10, foot:8, rgait:5, dbug:5, dorsi:3
 };
 function comboEstMin(keys){
@@ -1136,9 +1136,9 @@ function homeHTML(){
   <div class="mode-card" onclick="setMode('lite')" style="border-color:#0f766e;margin-bottom:12px">
     <div class="mode-icon" style="background:#ccfbf1;color:#0f766e"><i class="ti ti-bolt"></i></div>
     <div class="mode-text">
-      <span class="mode-badge" style="background:#ccfbf1;color:#134e4a">精簡版 ～9 分鐘</span>
+      <span class="mode-badge" style="background:#ccfbf1;color:#134e4a">精簡版 ～10 分鐘</span>
       <div class="mode-title">精簡版</div>
-      <div class="mode-sub">10 個重點動作一次完成<br>腳掌抬起・左右擺動・拉筋・單腳站・點地・深蹲・慢步停・抱膝・橋式・死蟲</div>
+      <div class="mode-sub">12 個重點動作一次完成<br>腳掌抬起・左右擺動・拉筋・單腳站・點地・深蹲・慢步停・抱膝・橋式・死蟲・吊單槓・伏地挺身</div>
     </div>
   </div>
   <div class="mode-card" onclick="setMode('cool')" style="border-color:#1d4ed8;margin-bottom:12px">
@@ -5196,7 +5196,18 @@ const LITE_EX=[
    img:()=>'data:image/jpeg;base64,'+BED_LUMBAR[1].imgs[0], dur:60},
   {id:'l10',title:'死蟲：手＋對側腳',from:'死蟲式核心訓練・手＋對側腳',badge:'左右各5次',icon:'ti-arrows-diagonal',
    desc:DBUG_EX[3].desc, tip:DBUG_EX[3].tip, vc:DBUG_EX[3].vc, cue:DBUG_EX[3].cue,
-   img:()=>DBUG_IMGS.d4, dur:80}
+   img:()=>DBUG_IMGS.d4, dur:80},
+  {id:'l11',title:'吊單槓',from:'新增・吊單槓訓練',badge:'30秒',icon:'ti-stretching',
+   desc:'雙手與肩同寬握住單槓，雙腳離地，讓身體自然放鬆下垂，利用身體重量伸展脊椎與肩膀。過程中正常呼吸，不要聳肩。',
+   tip:'握不住可提早放下休息，落地時膝蓋微彎緩衝，避免直接硬著地。',
+   vc:{s:'吊單槓開始，雙手握穩，身體放鬆下垂',e:'吊單槓完成，慢慢放下'},
+   img:()=>'', dur:30},
+  {id:'l12',title:'伏地挺身',from:'新增・伏地挺身訓練',badge:'10下',icon:'ti-barbell',
+   desc:'雙手打開略比肩寬，身體呈一直線，手肘彎曲讓胸口慢慢靠近地面，再推回起始位置。重複 10 下。',
+   tip:'核心收緊、臀部不要翹起或下塌，做不到完整下蹲可先做半程。',
+   vc:{s:'伏地挺身，共10下，開始',e:'伏地挺身完成，很棒！'},
+   cue:['下','起'], cueEvery:2,
+   img:()=>'', dur:40}
 ];
 // 依原模組的口令方式，排出每一秒要念的口令與顯示的階段
 function liteTimeline(ex,total){
@@ -5270,7 +5281,7 @@ function liteHTML(){
 <div class="hdr">
   <button class="hdr-back" onclick="backHome()"><i class="ti ti-arrow-left" style="font-size:15px"></i></button>
   <div class="hic" style="background:${LTL}"><i class="ti ti-bolt" style="font-size:18px;color:${LTC}"></i></div>
-  <div class="htx"><h1>精簡版</h1><p>10 個重點動作・約 ${Math.round(LITE_EX.reduce((a,e)=>a+getLiteDur(e.id),0)/60)} 分鐘</p></div>
+  <div class="htx"><h1>精簡版</h1><p>${LITE_EX.length} 個重點動作・約 ${Math.round(LITE_EX.reduce((a,e)=>a+getLiteDur(e.id),0)/60)} 分鐘</p></div>
 </div>
 ${liteStepRow()}
 <div class="vrow">
@@ -5408,7 +5419,7 @@ function runLite(totalSec){
 function liteFinish(){
   liteStopAll();
   if(comboActive){comboAdvance();return;}
-  spk('精簡版十個動作全部完成，辛苦了！');
+  spk('精簡版動作全部完成，辛苦了！');
   const mins=Math.round(LITE_EX.reduce((a,e)=>a+getLiteDur(e.id),0)/60);
   document.getElementById('app').innerHTML=`
 <div class="hdr">
@@ -5420,7 +5431,7 @@ function liteFinish(){
   <div class="cbody" style="text-align:center;padding:24px 0">
     <div style="font-size:48px;margin-bottom:12px">🎉</div>
     <h2 style="font-size:20px;font-weight:800;color:${LTC};margin-bottom:8px">精簡版完成！</h2>
-    <p style="color:var(--tx2);font-size:13px;line-height:1.8">完成 <strong>10</strong> 個重點動作 · 約 <strong>${mins}</strong> 分鐘<br>腳踝・平衡・下肢・核心一次顧到。</p>
+    <p style="color:var(--tx2);font-size:13px;line-height:1.8">完成 <strong>${LITE_EX.length}</strong> 個重點動作 · 約 <strong>${mins}</strong> 分鐘<br>腳踝・平衡・下肢・核心一次顧到。</p>
   </div>
   <div style="display:flex;gap:8px;margin-top:4px">
     <button class="bres" onclick="setMode('lite')" style="background:${LTC}"><i class="ti ti-refresh"></i> 再做一次</button>
