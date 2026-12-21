@@ -1,0 +1,6 @@
+{
+  "appId": "com.cyysongyy.footdroprehab",
+  "appName": "復健暖身訓練",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
