@@ -5899,6 +5899,7 @@ function logHTML(){
     +'<div style="font-weight:800;font-size:15px;margin-bottom:8px">匯出給治療師／醫師</div>'
     +'<div style="display:flex;gap:8px"><button onclick="logCopy()" style="flex:1;padding:11px;border-radius:10px;border:none;background:#1D9E75;color:#fff;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer">📋 複製近 30 天摘要</button>'
     +'<button onclick="logCsv()" style="flex:1;padding:11px;border-radius:10px;border:1.5px solid #1D9E75;background:transparent;color:var(--td);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer">⬇ 下載 CSV</button></div>'
+    +'<button onclick="logToLifeSpan()" style="width:100%;margin-top:8px;padding:11px;border-radius:10px;border:1.5px solid var(--br2);background:transparent;color:var(--tx);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer">🔗 傳到 LifeSpan（複製全部紀錄）</button>'
     +'<div id="log-msg" style="font-size:12.5px;color:var(--td);min-height:18px;margin-top:8px"></div>'
     +'<p style="font-size:11.5px;color:var(--tx3);line-height:1.6;margin-top:4px">紀錄只存在這支手機的瀏覽器裡，不會上傳。清除瀏覽器資料或換手機會遺失，建議定期匯出備份。</p>'
     +'<button onclick="logClear()" style="margin-top:8px;background:none;border:none;color:var(--red);font-size:12.5px;font-family:inherit;cursor:pointer;padding:4px 0">清除全部紀錄</button>'
@@ -5938,10 +5939,13 @@ function logSummary(){
   out.splice(2,0,'共練習 '+n+' 天、'+tot+' 項訓練；目前連續 '+logStreak()+' 天');
   return out.join('\n');
 }
-function logCopy(){
-  var t=logSummary();
-  function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');logMsg('已複製，可貼到 LINE 或訊息給治療師');}catch(e){logMsg('複製失敗，請改用下載 CSV');}a.remove();}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){logMsg('已複製，可貼到 LINE 或訊息給治療師');},fb);}else fb();
+function logToLifeSpan(){
+  logCopyText('LIFESPAN-REHAB1:'+JSON.stringify({days:logLoad().days}),'已複製。請打開 LifeSpan →「走路訓練」→「帶入 Safari 裡的舊紀錄」→「貼上紀錄」');
+}
+function logCopy(){logCopyText(logSummary(),'已複製，可貼到 LINE 或訊息給治療師');}
+function logCopyText(t,ok){
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');logMsg(ok);}catch(e){logMsg('複製失敗，請改用下載 CSV');}a.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){logMsg(ok);},fb);}else fb();
 }
 function logCsv(){
   var days=logLoad().days,rows=['日期,時間,訓練項目,疼痛(0-10),備註'];
@@ -6026,4 +6030,4 @@ Object.keys(LOG_FN).forEach(function(fn){
 
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
-</html>
+</html>
